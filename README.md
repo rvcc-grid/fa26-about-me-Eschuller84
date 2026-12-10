@@ -14,6 +14,8 @@ As someone who is mildly dutero colorblind, visual accessibility is very importa
 
 # Citations
 
+Logo created using [Figma](www.figma.com)
+
 # License
 All content on this page is released under the [GNU License](https://www.gnu.org/licenses/gpl-3.0.html#license-text)
 
