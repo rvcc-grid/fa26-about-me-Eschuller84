@@ -15,7 +15,7 @@
         <nav class="navbar">
             <div class="logo">
                 <!--<img src="images/bob.svg" alt="Blue Origami Bird Logo">-->
-                <img src="images/ES-Logo.svg" alt="ES Initials Logo"
+                <img src="images/ES-Logo.svg" alt="ES Initials Logo">
                 <h1 class="logo-title">Web Dev 1</h1>
             </div>
             <div class="navbar-links">
@@ -49,12 +49,12 @@
                 Hobbies:
             </h2>
             <ul>
-                <li>Tabletop RPGs</li>
-                <li>Board Games</li>
-                <li>Computer Games</li>
-                <li>Fanfiction</li>
-                <li>Game Design</li>
-                <li>Contemplation of Terrible Things</li>
+                <li>Tapletop RPGs - I’ve been playing TTRPGs for most of my life!  My very first session was with my dad GMing, and I’ve been a player and forever GM since!</li>
+                <li>Board Games - I love a good board game!  Cooperative, competitive, almost any subject!  MY personal favorites include the Terraforming Mars series and Spirit Island.</li>
+                <li>Computer Games - I have way more hours logged on Steam than I care to admit.  I play mostly solo games, with an emphasis on RPGs, Strategy Games, and Roguelike games.</li>
+                <li>Fanfiction - I love stories, and when the official story ends, that’s where fandom picks up!  What if is a powerful question and a powerful motivation.</li>
+                <li>Game Design - I like to dabble in designing both TTRPGs and Board Games.  I even proposed to my wife with a custom board game I made!  Nothing published, but I love tinkering anyway.</li>
+                <li>Contemplation of Terrible Things - Part of what drives my love of stories is my love specifically of worldbuilding, and I love to extrapolate or consider the implications of the things in fictional worlds.  Turns out, a setting designed to have conflict is usually a pretty screwed up place in one way or another…</li>
             </ul>
         </section>
         <section id="gallery">
@@ -62,6 +62,12 @@
                 Photo Gallery:
             </h2>
             <hr>
+            <figure>
+                <img src="images/wedding-day.jpg" alt="My wife and I at our wedding">
+                <figcaption>
+                    My wife and I on our Wedding day
+                </figcaption>
+            </figure>
             <figure>
                 <img src="images/rpg-640w.jpg" alt="RPG Paraphanalia">
                 <figcaption>
@@ -80,12 +86,25 @@
             </figure>
         </section>
         <section id="lorem">
-            <h2>Alice in Wonderland</h2>
+            <!--<h2>Alice in Wonderland</h2>
             <div id="aiwtext">
                 <p>Alice opened the door and found that it led into a small passage, not much larger than a rat-hole: she knelt down and looked along the passage into the loveliest garden you ever saw. How she longed to get out of that dark hall, and wander about among those beds of bright flowers and those cool fountains, but she could not even get her head through the doorway.</p>
                 <p>The Caterpillar and Alice looked at each other for some time in silence: at last the Caterpillar took the hookah out of its mouth, and addressed her in a languid, sleepy voice. 'Who are you?' said the Caterpillar. This was not an encouraging opening for a conversation. Alice replied, rather shyly, 'I—I hardly know, sir, just at present—at least I know who I was when I got up this morning, but I think I must have been changed several times since then.'</p>
                 <p>So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
                 <p>The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well. Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.</p>
+            </div>-->
+            <h2>On the Proper Use of the Z-Index</h2>
+            <div id="blog">
+                <p>Webpages have lots of things they need to display, often all at once.  Things like variable screensize, variable element size, and variable screen resolution can all mean that elements rendered on the page might overlap.  Other elements, such as tooltips, must have relative positions and will almost definitionally overlap other elements.  When that happens, how do you account for it?  How do you decide what gets put on top of what?</p>
+                <p>By default, this is done in “document source order.”  Document source order just means that, if multiple elements try to display in the same space on the screen, the first element in the html file will be on bottom, and the last element in the file will be on top.  For example, below I’ve placed the picture of a blue origami bird, and a picture of my initials.  The blue origami bird is listed first in the html document, which results in the initials being on top.</p>
+                <img class="stacking" id="BOB1" src="images/bob.svg" alt="Blue Origami Bird Logo">
+                <img class="stacking" id="ES1" src="images/ES-Logo.svg" alt="My Initials">
+                <p>But, of course, that’s not always how you want to resolve such conflicts!  If we want to dictate what element appears on top manually, we can do that by assigning elements the z-index property.  Items with a higher z-index value will display over items with a lower z-index value - and elements with no assignment will count as a z-index of 0, making positive and negative numbers an easy way to determine stacking order.  Here, I’ve now assigned the blue origami bird a z-index of 2, and the picture of my initials a z-index of 1.  So even though the bird is listed first in the document, the initials now come out on top.</p>
+                <img class="stacking" id="BOB2" src="images/bob.svg" alt="Blue Origami Bird Logo">
+                <img class="stacking" id="ES2" src="images/ES-Logo.svg" alt="My Initials">
+                <p>However, it’s not that simple - each z-index isn’t compared to all other z-indexes globally; it’s instead compared to other z-indexes within the same group, called a “stacking context”.  You could have an element with a z-index of 400 show up underneath an element with a z-index of -9!  This would happen because the second element is in a different stacking context group with a higher z-index.  In fact, everything in the second group is stacked on top of everything in the first group, no matter what z-index each individual item has!</p>
+                <p>If elements on your webpage aren’t stacking the way you want them to, you’ve probably got an issue with elements within different stacking contexts that are overlapping.  Check that your broader elements have z-index values relative to each other which give you the behavior you want, or change the way and order your elements appear in the html files.  You may also have put something in the wrong stacking context group in a way that doesn’t affect your webpage until things try to stack on top of each other.</p>
+                <p>In the end, being able to manually decide the order in which elements stack on your page is a valuable tool for making sure that the page displays the way you want it to.  Proper use of z-indexing will ensure that your final product is clean and readable, regardless of what screen it’s being read on.</p>
             </div>
         </section>
         <section id="video">
