@@ -15,6 +15,7 @@ As someone who is mildly dutero colorblind, visual accessibility is very importa
 # Citations
 
 Logo created using [Figma](www.figma.com)
+Icons courtesy of [svgrepo.com](svgrepo.com)
 [Mozilla Z-index guide](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Understanding_z-index)
 [A developer guide by Josh Comeau](https://www.joshwcomeau.com/css/stacking-contexts/)
 [Web.Dev Z-index guide](https://web.dev/learn/css/z-index)

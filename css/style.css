@@ -130,3 +130,63 @@ fieldset{
         min-height: 150px;
     } 
 }
+/*navbar*/
+.nav img{
+    height: 40px;
+    width: 40px;
+}
+.nav{
+    .nav_toggle{
+        position:absolute;
+        cursor: pointer;
+        margin: 0rem 1rem;
+        right:0;
+        .close{
+            display: none;
+        }
+        .menu{
+            margin-top: 0.1rem;
+            margin-bottom: 0.2rem;
+        }
+    }
+    .nav_checkbox{
+        display: none;
+    }
+    .nav_menu{
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        margin: 0.5rem;
+        li{
+            list-style: none;
+            display: none;
+            &:first-child{
+                margin-right: auto;
+                display: block;
+            }
+        }
+    }
+}
+#nav_checkbox:checked ~ ul.nav_menu li{
+    display: block;
+}
+#nav_checkbox:checked ~ label.nav_toggle .close{
+    display: block;
+}
+#nav_checkbox:checked ~ label.nav_toggle .menu{
+    display: none;
+}
+@media only screen and (min-width:600px){
+    .nav{
+        .nav_toggle{
+            display: none;
+        }
+        .nav_menu{
+            flex-direction: row;
+            li{
+                display: block;
+            }
+        }
+    }
+}
